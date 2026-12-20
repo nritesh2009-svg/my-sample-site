@@ -1,0 +1,6 @@
+{
+  "name": "Ekanshi Polyclinic",
+  "description": "Ekanshi Polyclinic by Dr. S. K. Maurya (MBBS, MD Medicine) on Medical College Road, Gorakhpur. 24-hour internal medicine, diabetes, dengue, cardiac care, and specialist clinical results gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

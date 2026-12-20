@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.comparison-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.comparison-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+}
+
+.comparison-range::-moz-range-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+}
+
+/* Hero Page-Load Stagger */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.05s;
+}
+.hero-delay-2 {
+  animation-delay: 0.14s;
+}
+.hero-delay-3 {
+  animation-delay: 0.23s;
+}
+.hero-delay-4 {
+  animation-delay: 0.32s;
+}
+.hero-delay-5 {
+  animation-delay: 0.4s;
+}
+.hero-delay-media {
+  animation-delay: 0.18s;
+}
+
+/* Scroll Reveal (fade in + slide up ~30px once) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Button Hover Lift (-2px + soft shadow) & Press Scale Down */
+.btn-lift {
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-lift:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.18);
+}
+
+.dark .btn-lift:hover:not(:disabled) {
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.48);
+}
+
+.btn-lift:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.97);
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.18);
+}
+
+/* Card Hover Lift + Soft Shadow */
+.card-lift {
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.26s ease;
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.14);
+}
+
+.dark .card-lift:hover {
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Gentle, Slow Pulse for Floating WhatsApp Button */
+@keyframes wa-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes wa-gentle-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.wa-pulse-btn {
+  position: relative;
+  animation: wa-gentle-breathe 2.8s ease-in-out infinite;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
+}
+
+.wa-pulse-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: rgb(16 185 129 / 0.45);
+  z-index: -1;
+  pointer-events: none;
+  animation: wa-pulse-ring 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.wa-pulse-btn:hover {
+  animation: none;
+  transform: translate3d(0, -2px, 0) scale(1.03);
+  box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.45);
+}
+
+.wa-pulse-btn:active {
+  animation: none;
+  transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter,
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .btn-lift,
+  .btn-lift:hover:not(:disabled),
+  .btn-lift:active:not(:disabled),
+  .card-lift,
+  .card-lift:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .wa-pulse-btn,
+  .wa-pulse-btn::before {
+    animation: none !important;
+  }
+  .wa-pulse-btn:hover,
+  .wa-pulse-btn:active {
+    transform: none !important;
+    transition: none !important;
+  }
+  .wa-pulse-btn::before {
+    opacity: 0 !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
